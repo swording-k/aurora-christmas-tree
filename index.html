@@ -58,19 +58,19 @@
   #bl1 #blName{font-weight:600;font-size:clamp(42px,4.4vw,70px);letter-spacing:.09em;line-height:1.15;
     color:#ffffff;text-shadow:0 0 18px rgba(1,4,11,.9),0 0 40px rgba(1,4,11,.72),
       0 0 14px rgba(176,214,255,.9),0 0 38px rgba(96,146,255,.55),0 0 86px rgba(50,100,220,.3);}
-  #bl1 #blRest{font-weight:600;font-size:clamp(14px,1.5vw,23px);letter-spacing:.14em;
+  #bl1 #blRest{font-weight:600;font-size:clamp(24px,2.45vw,42px);letter-spacing:.1em;
     margin-left:.16em;color:#e6f0ff;}
-  /* 副祝福：默认右侧竖排大字（config 里 line2Place 可切回 "bottom"） */
-  #bl2{position:fixed;right:2.4vw;bottom:13.5vh;
-    writing-mode:vertical-rl;margin:0;font-weight:600;
-    font-size:clamp(26px,2.75vw,46px);letter-spacing:.2em;line-height:1.1;
+  /* 副祝福：默认顶部横排大字（config 里 line2Place 可换 "side" 竖排 / "bottom" 底部） */
+  #bl2{position:fixed;left:50%;top:1.8vh;transform:translateX(-50%);
+    writing-mode:horizontal-tb;margin:0;font-weight:600;white-space:nowrap;
+    font-size:clamp(30px,3.3vw,54px);letter-spacing:.14em;text-indent:.14em;line-height:1.12;
     color:#eaf3ff;
     text-shadow:0 0 14px rgba(1,4,11,.95),0 0 30px rgba(1,4,11,.8),
       0 0 14px rgba(168,208,255,.85),0 0 34px rgba(90,142,255,.5),0 0 70px rgba(40,90,210,.3);}
-  #bl2.bottom{left:50%;right:auto;bottom:2.2vh;transform:translateX(-50%);writing-mode:horizontal-tb;
-    font-weight:400;font-size:clamp(13px,1.1vw,17px);letter-spacing:.34em;
+  #bl2.bottom{top:auto;bottom:2.2vh;font-weight:400;font-size:clamp(13px,1.1vw,17px);letter-spacing:.34em;
     text-indent:.34em;text-shadow:0 0 16px rgba(1,4,11,.92),0 0 34px rgba(1,4,11,.78);}
-  #bl2.bottom span{text-indent:0;}
+  #bl2.side{left:auto;right:2.4vw;top:auto;bottom:13.5vh;transform:none;
+    writing-mode:vertical-rl;font-size:clamp(26px,2.75vw,46px);letter-spacing:.2em;text-indent:0;}
   #sig{position:relative;width:clamp(210px,27vw,540px);max-width:72vw;height:auto;margin:1.2vh 0 .2vh;
     overflow:visible;
     filter:drop-shadow(0 0 3px rgba(205,228,255,.95)) drop-shadow(0 0 12px rgba(120,170,255,.55));}
@@ -87,8 +87,8 @@
     background:linear-gradient(to top,rgba(206,226,255,.55),rgba(206,226,255,.06) 70%,rgba(206,226,255,0));}
   .pf .ph{padding:5px 5px 15px;border-radius:3px;background:linear-gradient(158deg,#fdfeff,#e4edfa);
     box-shadow:0 16px 36px rgba(1,4,12,.5),0 2px 6px rgba(1,4,12,.35);}
-  .pf .stack{position:relative;overflow:hidden;border-radius:2px;aspect-ratio:3/4;background:#0a1322;}
-  .pf .stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;
+  .pf .stack{position:relative;overflow:hidden;border-radius:2px;aspect-ratio:4/5;background:#0a1322;}
+  .pf .stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:0;
     transition:opacity 1.3s ease;transform:scale(1.02);}
   .pf .stack img.on{opacity:1;animation:kb 16s ease-in-out infinite alternate;}
   #pfA{left:4vw;top:9vh;}
@@ -143,7 +143,9 @@
     #pfB{display:none;}
     #pfA{left:12px;top:74px;width:clamp(86px,21vw,112px);}
     #musicHint{left:14px;bottom:2.2vh;width:42px;height:42px;font-size:15px;}
-    #bl2{right:8px;bottom:13vh;font-size:clamp(23px,7vw,32px);letter-spacing:.16em;}
+    #bl2{top:92px;font-size:clamp(23px,6.4vw,31px);letter-spacing:.09em;text-indent:.09em;}
+    #bl2.side{left:auto;right:8px;top:auto;bottom:13vh;font-size:clamp(23px,7vw,32px);}
+    #pfA{top:152px;}
   }
   #err{position:fixed;left:12px;top:12px;z-index:20;color:#ff9b9b;font:12px/1.4 monospace;white-space:pre-wrap;max-width:80vw;pointer-events:none}
 </style>
@@ -1770,6 +1772,7 @@ const nameChars = splitChars(blNameEl, String(CFG.name || '').trim());          
 const restChars = splitChars(blRestEl, String(CFG.line1 || '').trim());         // 名字后面的祝福
 const bl2Chars = splitChars(bl2El, String(CFG.line2 || '').trim());
 if (CFG.line2Place === 'bottom') bl2El.classList.add('bottom');
+else if (CFG.line2Place === 'side') bl2El.classList.add('side');
 const T_BLESS1 = T_WRITE + 0.5, T_BLESS2 = T_WRITE + WRITE_DUR + 0.1;
 function revealChars(chars, T, start, stagger, dur) {
   for (let i = 0; i < chars.length; i++) {

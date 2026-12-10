@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="冬夜极光粒子圣诞树 · 电影级 3D WebGL 交互动画">
+<meta name="description" content="给璐璐宝的冬夜极光粒子圣诞树 · 电影级 3D WebGL 交互动画">
 <meta name="theme-color" content="#02040b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,2 19.5,10.5 28.5,11 21.5,17 24,26 16,21 8,26 10.5,17 3.5,11 12.5,10.5' fill='%23ffe6b0'/%3E%3C/svg%3E">
-<title>冬夜极光 · 圣诞快乐</title>
+<title>璐璐宝 · 圣诞快乐</title>
 <style>
   /* ---------- 本地字体（不依赖任何 CDN） ---------- */
   @font-face{font-family:"Great Vibes";font-style:normal;font-weight:400;font-display:swap;
@@ -53,10 +53,10 @@
   .cn-line span{display:inline-block;transform-origin:50% 70%;will-change:opacity,transform,filter;}
   /* 主祝福 = 放大的名字 + 常规大小的后半句，基线对齐 */
   #bl1{display:flex;align-items:baseline;justify-content:center;line-height:1.25;}
-  #bl1 #blName{font-weight:600;font-size:clamp(26px,2.7vw,44px);letter-spacing:.12em;
+  #bl1 #blName{font-weight:600;font-size:clamp(42px,4.4vw,70px);letter-spacing:.09em;line-height:1.15;
     color:#ffffff;text-shadow:0 0 18px rgba(1,4,11,.9),0 0 40px rgba(1,4,11,.72),
       0 0 14px rgba(176,214,255,.9),0 0 38px rgba(96,146,255,.55),0 0 86px rgba(50,100,220,.3);}
-  #bl1 #blRest{font-weight:600;font-size:clamp(13px,1.45vw,24px);letter-spacing:.14em;
+  #bl1 #blRest{font-weight:600;font-size:clamp(14px,1.5vw,23px);letter-spacing:.14em;
     margin-left:.16em;color:#e6f0ff;}
   #bl2{margin-top:1.9vh;font-weight:400;font-size:clamp(10.5px,.92vw,14px);letter-spacing:.36em;text-indent:.36em;
     color:#dde9ff;}
@@ -65,6 +65,51 @@
     filter:drop-shadow(0 0 3px rgba(205,228,255,.95)) drop-shadow(0 0 12px rgba(120,170,255,.55));}
   #sig .st{fill:none;stroke:#eef6ff;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;}
   #sig .fl{fill:#f2f8ff;fill-opacity:0;stroke:none;}
+
+  /* ---------- 吊挂拍立得相框 ---------- */
+  #photos{position:fixed;inset:0;z-index:2;pointer-events:none;
+    opacity:0;transition:opacity 1.6s ease;}
+  #photos.on{opacity:1;}
+  .pf{position:absolute;top:0;margin:0;width:clamp(104px,12.4vw,176px);
+    transform-origin:50% -30px;animation:sway 9s ease-in-out infinite;--rot:-4deg;}
+  .pf::before{content:"";position:absolute;left:50%;bottom:100%;width:1px;height:40vh;
+    background:linear-gradient(to top,rgba(206,226,255,.55),rgba(206,226,255,.06) 70%,rgba(206,226,255,0));}
+  .pf .ph{padding:5px 5px 15px;border-radius:3px;background:linear-gradient(158deg,#fdfeff,#e4edfa);
+    box-shadow:0 16px 36px rgba(1,4,12,.5),0 2px 6px rgba(1,4,12,.35);}
+  .pf .stack{position:relative;overflow:hidden;border-radius:2px;aspect-ratio:3/4;background:#0a1322;}
+  .pf .stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;
+    transition:opacity 1.3s ease;transform:scale(1.02);}
+  .pf .stack img.on{opacity:1;animation:kb 16s ease-in-out infinite alternate;}
+  #pfA{left:4vw;top:9vh;}
+  #pfB{right:4vw;top:15vh;--rot:3.4deg;animation-duration:11s;animation-direction:alternate-reverse;}
+  @keyframes sway{
+    0%,100%{transform:rotate(var(--rot)) translateY(0);}
+    50%{transform:rotate(calc(var(--rot) + 1.1deg)) translateY(3px);}
+  }
+  @keyframes kb{from{transform:scale(1.02);}to{transform:scale(1.09);}}
+
+  /* ---------- 音乐提示 ---------- */
+  #musicHint{position:fixed;left:calc(4vw - 4px);bottom:4.6vh;z-index:7;
+    width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+    font-size:17px;line-height:1;color:#e6f0ff;cursor:pointer;
+    background:rgba(12,20,40,.44);border:1px solid rgba(170,205,255,.22);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    box-shadow:0 6px 22px rgba(0,0,0,.3);
+    opacity:0;transform:translateY(10px) scale(.88);pointer-events:none;
+    transition:opacity .7s ease,transform .7s ease,background .2s;}
+  #musicHint.on{opacity:1;transform:none;pointer-events:auto;}
+  #musicHint:hover{background:rgba(24,38,68,.62);}
+  /* 未开音乐时的呼吸光圈 */
+  #musicHint::before{content:"";position:absolute;inset:-1px;border-radius:50%;
+    border:1px solid rgba(170,205,255,.55);animation:ringPulse 2.8s ease-out infinite;}
+  @keyframes ringPulse{0%{transform:scale(1);opacity:.7;}70%{transform:scale(1.5);opacity:0;}100%{opacity:0;}}
+  /* 悬停提示字 */
+  #musicHint::after{content:"开启背景音乐";position:absolute;left:calc(100% + 10px);top:50%;
+    transform:translateY(-50%);white-space:nowrap;font-size:11.5px;letter-spacing:.08em;
+    font-family:-apple-system,"PingFang SC",sans-serif;color:#cfe0ff;
+    padding:5px 11px;border-radius:999px;background:rgba(10,18,36,.62);
+    border:1px solid rgba(170,205,255,.16);opacity:0;transition:opacity .25s;pointer-events:none;}
+  @media (hover:hover){#musicHint:hover::after{opacity:1;}}
 
   /* ---------- control capsule ---------- */
   #hudZone{position:fixed;right:0;bottom:0;width:470px;max-width:100vw;height:130px;z-index:10;}
@@ -84,6 +129,9 @@
     #hudZone{top:0;bottom:auto;height:74px;}
     #hud{top:14px;bottom:auto;opacity:.6;}
     #bQuality,#bCode{display:none;}
+    #pfB{display:none;}
+    #pfA{left:12px;top:74px;width:clamp(86px,21vw,112px);}
+    #musicHint{left:14px;bottom:2.2vh;width:42px;height:42px;font-size:15px;}
   }
   #err{position:fixed;left:12px;top:12px;z-index:20;color:#ff9b9b;font:12px/1.4 monospace;white-space:pre-wrap;max-width:80vw;pointer-events:none}
 </style>
@@ -119,10 +167,24 @@
   <div class="cn-line" id="bl2"></div>
 </div>
 
+<!-- 吊挂相框：两张拍立得，各自轮播照片 -->
+<div id="photos" aria-hidden="true">
+  <figure class="pf" id="pfA">
+    <div class="ph"><div class="stack"><img id="pfA1" alt=""><img id="pfA2" alt=""></div></div>
+  </figure>
+  <figure class="pf" id="pfB">
+    <div class="ph"><div class="stack"><img id="pfB1" alt=""><img id="pfB2" alt=""></div></div>
+  </figure>
+</div>
+
+<audio id="bgm" loop preload="auto" playsinline></audio>
+<div id="musicHint" role="button" tabindex="0" aria-label="开启背景音乐">♪</div>
+
 <div id="hudZone">
   <div id="hud">
     <button id="bReplay" title="重播开场">↻ 重播</button>
     <button id="bPause" title="暂停 / 继续">❚❚ 暂停</button>
+    <button id="bMusic" title="背景音乐">♪ 音乐 · 关</button>
     <button id="bQuality" title="画质切换">画质 · 标准 15万</button>
     <button id="bCode" title="代码氛围层">代码层 · 关</button>
   </div>
@@ -1710,9 +1772,43 @@ function updateBlessing(T) {
   revealChars(nameChars, T, T_BLESS1, 0.13, 1.0);          // 名字先亮，慢一点
   revealChars(restChars, T, T_BLESS1 + 0.55, 0.07, 0.85);  // 后半句再跟上
   revealChars(bl2Chars, T, T_BLESS2, 0.055, 0.8);
+  setPhotos(T > T_BLESS2 + 0.5);
   const b1 = smooth(T_BLESS1, T_BLESS1 + 1.6, T), b2 = smooth(T_BLESS2, T_BLESS2 + 1.2, T);
   if (b1 > 0) bl1El.style.opacity = (0.92 + 0.08 * Math.sin(T * 1.2)).toFixed(3);
   if (b2 > 0) bl2El.style.opacity = (0.86 + 0.1 * Math.sin(T * 1.1 + 1.4)).toFixed(3);
+}
+
+/* =====================================================================
+   15c. 吊挂拍立得（config.js 的 photos，两个相框错相轮播）
+   ===================================================================== */
+const photosEl = document.getElementById('photos');
+const PHOTO_LIST = (CFG.photos || []).filter(Boolean);
+function photoCycler(figId, imgIds, offset, interval) {
+  const fig = document.getElementById(figId);
+  if (!PHOTO_LIST.length) { fig.style.display = 'none'; return null; }
+  const imgs = imgIds.map(id => document.getElementById(id));
+  let i = offset % PHOTO_LIST.length, front = 0, timer = 0;
+  imgs[front].src = PHOTO_LIST[i]; imgs[front].classList.add('on');
+  const advance = () => {
+    const back = 1 - front, img = imgs[back], nIdx = (i + 1) % PHOTO_LIST.length;
+    const swap = () => { img.classList.add('on'); imgs[front].classList.remove('on'); front = back; i = nIdx; };
+    img.onload = swap; img.src = PHOTO_LIST[nIdx];
+    if (img.complete) swap();
+  };
+  return {
+    start() { if (!timer) timer = setInterval(advance, interval); },
+    stop() { clearInterval(timer); timer = 0; },
+  };
+}
+const cycA = photoCycler('pfA', ['pfA1', 'pfA2'], 0, 5600);
+const cycB = photoCycler('pfB', ['pfB1', 'pfB2'], 2, 6600);
+let photosShown = false;
+
+function setPhotos(show) {
+  if (show === photosShown) return;
+  photosShown = show;
+  photosEl.classList.toggle('on', show);
+  [cycA, cycB].forEach(c => c && (show ? c.start() : c.stop()));
 }
 
 /* =====================================================================
@@ -1899,6 +1995,58 @@ bCode.onclick = () => {
   bCode.textContent = codeOn ? '代码层 · 开' : '代码层 · 关'; bCode.classList.toggle('on', codeOn);
   if (codeOn) { codeIdx = 0; codeHold = 0; codePre.innerHTML = ''; }
 };
+/* ---------- 背景音乐 ---------- */
+const bgmEl = document.getElementById('bgm'), bMusic = document.getElementById('bMusic'), musicHint = document.getElementById('musicHint');
+const MUSIC = Object.assign({ src: 'assets/christmas-music.m4a', volume: 0.4, autoplay: true }, CFG.music || {});
+let musicOn = false, mutedByUser = false, fadeTimer = 0;
+bgmEl.volume = 0;
+if (!MUSIC.src) { bgmEl.remove(); bMusic.style.display = 'none'; musicHint.remove(); }
+else { bgmEl.src = MUSIC.src; }
+function syncMusic() {
+  bMusic.textContent = musicOn ? '♪ 音乐 · 开' : '♪ 音乐 · 关';
+  bMusic.classList.toggle('on', musicOn);
+}
+function fadeVolume(to, ms, done) {
+  clearInterval(fadeTimer);
+  const from = bgmEl.volume, t0 = performance.now();
+  fadeTimer = setInterval(() => {
+    const k = Math.min(1, (performance.now() - t0) / ms);
+    bgmEl.volume = clamp(from + (to - from) * k, 0, 1);
+    if (k >= 1) { clearInterval(fadeTimer); done && done(); }
+  }, 40);
+}
+function startMusic() {
+  if (!MUSIC.src || musicOn) return;
+  bgmEl.volume = 0;
+  const p = bgmEl.play();
+  if (p && p.then) {
+    p.then(() => { musicOn = true; syncMusic(); musicHint.classList.remove('on'); fadeVolume(MUSIC.volume, 1800); })
+     .catch(() => { /* 被自动播放策略拦下，等用户第一次点击 */ });
+  }
+}
+function stopMusic() {
+  if (!musicOn) return;
+  fadeVolume(0, 450, () => { bgmEl.pause(); musicOn = false; syncMusic(); });
+}
+musicHint.onclick = () => { mutedByUser = false; startMusic(); musicHint.classList.remove('on'); };
+musicHint.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); musicHint.onclick(); } };
+bMusic.onclick = () => { if (musicOn) { mutedByUser = true; stopMusic(); } else { mutedByUser = false; startMusic(); } };
+syncMusic();
+if (MUSIC.src) {
+  if (MUSIC.autoplay !== false) startMusic();
+  const kick = () => {
+    if (!mutedByUser && !musicOn) startMusic();
+    if (musicOn) ['pointerdown', 'keydown', 'touchstart'].forEach(ev => window.removeEventListener(ev, kick));
+  };
+  ['pointerdown', 'keydown', 'touchstart'].forEach(ev => window.addEventListener(ev, kick, { passive: true }));
+  setTimeout(() => { if (!musicOn) musicHint.classList.add('on'); }, 2200);
+  setTimeout(() => musicHint.classList.remove('on'), 16000);
+  document.addEventListener('visibilitychange', () => {
+    if (!MUSIC.src || !musicOn) return;
+    if (document.hidden) bgmEl.pause(); else bgmEl.play().catch(() => {});
+  });
+}
+
 /* 按 config.js 初始化 HUD 状态 */
 if (quality === 'ultra') { bQuality.textContent = '画质 · 极致 30万'; bQuality.classList.add('on'); }
 if (CFG.effects.codeLayer) {

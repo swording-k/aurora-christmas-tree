@@ -11,6 +11,7 @@
 - **背景音乐**：音乐盒版《铃儿响叮当》75 秒无缝循环，默认 0.4 音量淡入；首次点击画面即播放，左下角 ♪ 按钮和 HUD 里都能开关，切到后台自动暂停。
 - **完全离线**：three.js、opentype.js、Great Vibes 手写字体、中文衬线字体全部放在 `vendor/`，不依赖任何 CDN，GitHub Pages 直接打开就能跑。
 - **手机可用**：竖屏改成加宽视场角取景（组件原本在手机上会被松林剪影挡黑，已修）。
+- **右竖排副祝福**：`line2` 竖排在画面右侧，与底部主祝福呼应（想回到底部横排把 `line2Place` 改成 `"bottom"`）。
 - **底部字幕压暗**：让祝福语在亮处也读得清，随祝福一起淡入。
 
 ## 改祝福语
@@ -23,7 +24,8 @@ window.AURORA = {
   script: "Merry Christmas",        // 手写体英文，只认拉丁字符，留空则不显示
   name: "璐璐宝",                    // 收礼人名字：字号最大 + 最先亮起
   line1: "，圣诞节快乐",              // 跟在名字后面（一起构成主祝福行）
-  line2: "璐璐宝，天天开心",          // 副祝福（签名下方，小字）
+  line2: "璐璐宝，天天开心",          // 副祝福（默认竖排在画面右侧，大字）
+  line2Place: "side",               // "side" 右侧竖排大字 / "bottom" 底部横排小字
   photos: [                         // 吊挂相框轮播的照片，留空 [] 则没有相框
     "assets/photos/photo-1.jpg",
     "assets/photos/photo-2.jpg",
@@ -85,7 +87,7 @@ index.html          页面与动画（Three.js 场景、着色器、时间轴）
 config.js           祝福语与效果开关
 vendor/three/       three@0.160.0（本地内联依赖）
 vendor/opentype.module.js   手写体字形解析
-vendor/fonts/       Great Vibes 手写体、Noto Serif SC 中文子集
+vendor/fonts/       Great Vibes 手写体、Noto Serif SC 中文子集（400 / 600 两档，覆盖全部用到的汉字）
 assets/photos/      吊挂相框轮播的照片
 assets/christmas-music.m4a   背景音乐
 ```

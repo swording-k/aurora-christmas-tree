@@ -51,7 +51,13 @@
     text-shadow:0 0 16px rgba(1,4,11,.92),0 0 34px rgba(1,4,11,.78),
       0 0 12px rgba(160,205,255,.8),0 0 32px rgba(86,138,255,.5),0 0 76px rgba(40,90,210,.28);}
   .cn-line span{display:inline-block;transform-origin:50% 70%;will-change:opacity,transform,filter;}
-  #bl1{font-weight:600;font-size:clamp(16px,1.6vw,26px);letter-spacing:.22em;text-indent:.22em;line-height:1.5;}
+  /* 主祝福 = 放大的名字 + 常规大小的后半句，基线对齐 */
+  #bl1{display:flex;align-items:baseline;justify-content:center;line-height:1.25;}
+  #bl1 #blName{font-weight:600;font-size:clamp(26px,2.7vw,44px);letter-spacing:.12em;
+    color:#ffffff;text-shadow:0 0 18px rgba(1,4,11,.9),0 0 40px rgba(1,4,11,.72),
+      0 0 14px rgba(176,214,255,.9),0 0 38px rgba(96,146,255,.55),0 0 86px rgba(50,100,220,.3);}
+  #bl1 #blRest{font-weight:600;font-size:clamp(13px,1.45vw,24px);letter-spacing:.14em;
+    margin-left:.16em;color:#e6f0ff;}
   #bl2{margin-top:1.9vh;font-weight:400;font-size:clamp(10.5px,.92vw,14px);letter-spacing:.36em;text-indent:.36em;
     color:#dde9ff;}
   #sig{position:relative;width:clamp(210px,27vw,540px);max-width:72vw;height:auto;margin:1.2vh 0 .2vh;
@@ -97,7 +103,7 @@
 <div id="code"><div class="bar"><i></i><i></i><i></i></div><div class="tab">aurora-tree.glsl.js — WebGL2</div><pre id="codePre"></pre></div>
 
 <div id="blessing">
-  <div class="cn-line" id="bl1" aria-live="polite"></div>
+  <div class="cn-line" id="bl1" aria-live="polite"><span id="blName"></span><span id="blRest"></span></div>
   <svg id="sig" xmlns="http://www.w3.org/2000/svg" viewBox="0 -110 720 160" role="img" aria-label="">
     <defs>
       <radialGradient id="nibGrad">
@@ -1674,6 +1680,7 @@ function updateSignature(T) {
    15b. 中文祝福（config.js 的 line1 / line2，逐字亮起）
    ===================================================================== */
 const bl1El = document.getElementById('bl1'), bl2El = document.getElementById('bl2');
+const blNameEl = document.getElementById('blName'), blRestEl = document.getElementById('blRest');
 function splitChars(el, text) {
   el.textContent = '';
   if (!text) { el.style.display = 'none'; return []; }
@@ -1685,7 +1692,8 @@ function splitChars(el, text) {
     el.appendChild(s); return s;
   });
 }
-const bl1Chars = splitChars(bl1El, String(CFG.line1 || '').trim());
+const nameChars = splitChars(blNameEl, String(CFG.name || '').trim());          // 放大的名字
+const restChars = splitChars(blRestEl, String(CFG.line1 || '').trim());         // 名字后面的祝福
 const bl2Chars = splitChars(bl2El, String(CFG.line2 || '').trim());
 const T_BLESS1 = T_WRITE + 0.5, T_BLESS2 = T_WRITE + WRITE_DUR + 0.1;
 function revealChars(chars, T, start, stagger, dur) {
@@ -1699,7 +1707,8 @@ function revealChars(chars, T, start, stagger, dur) {
 const blessingEl = document.getElementById('blessing');
 function updateBlessing(T) {
   blessingEl.style.setProperty('--scrim', smooth(T_BLESS1 - 0.9, T_BLESS1 + 1.4, T).toFixed(3));
-  revealChars(bl1Chars, T, T_BLESS1, 0.085, 0.9);
+  revealChars(nameChars, T, T_BLESS1, 0.13, 1.0);          // 名字先亮，慢一点
+  revealChars(restChars, T, T_BLESS1 + 0.55, 0.07, 0.85);  // 后半句再跟上
   revealChars(bl2Chars, T, T_BLESS2, 0.055, 0.8);
   const b1 = smooth(T_BLESS1, T_BLESS1 + 1.6, T), b2 = smooth(T_BLESS2, T_BLESS2 + 1.2, T);
   if (b1 > 0) bl1El.style.opacity = (0.92 + 0.08 * Math.sin(T * 1.2)).toFixed(3);

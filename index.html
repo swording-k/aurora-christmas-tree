@@ -72,6 +72,8 @@
     padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s;}
   #hud button:hover{background:rgba(255,255,255,.09);}
   #hud button.on{color:#ffd796;}
+  /* 触屏没有 hover：胶囊常驻半透明，方便重播/暂停 */
+  @media (hover:none){ #hud{opacity:.62;} #hudZone{height:96px;width:100vw;} }
   #err{position:fixed;left:12px;top:12px;z-index:20;color:#ff9b9b;font:12px/1.4 monospace;white-space:pre-wrap;max-width:80vw;pointer-events:none}
 </style>
 <script type="importmap">
